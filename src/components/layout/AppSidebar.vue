@@ -22,13 +22,14 @@ const props = defineProps({
 const emit = defineEmits({ close: () => true });
 const route = useRoute();
 const query = ref('');
+const sidebarMenuGroups = menuGroups.filter((group) => !group.hiddenFromSidebar);
 const collapsed = ref(
   new Set(['Applications', 'UI Kits & Bonus UI', 'Forms & Tables', 'SCSS 실무 가이드', '팁'])
 );
 watch(
   () => route.path,
   (path) => {
-    const group = menuGroups.find((g) => g.children.some((i) => i.path === path));
+    const group = sidebarMenuGroups.find((g) => g.children.some((i) => i.path === path));
     if (group) {
       const next = new Set(collapsed.value);
       next.delete(group.title);
@@ -39,7 +40,7 @@ watch(
 );
 const icons = { Layers, CodeXml, Workflow, LayoutDashboard, Component, Table2, Palette };
 const groups = computed(() =>
-  menuGroups
+  sidebarMenuGroups
     .map((g) => ({
       ...g,
       children: g.children.filter((i) =>

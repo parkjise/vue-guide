@@ -8,6 +8,7 @@ export const menuGroups = [
     title: 'AI Q&A',
     icon: 'Workflow',
     direct: true,
+    hiddenFromSidebar: true,
     children: [
       {
         path: '/tools/ai-assistant',
@@ -24,6 +25,7 @@ export const menuGroups = [
     title: 'SM',
     icon: 'Component',
     direct: true,
+    hiddenFromSidebar: true,
     children: [
       {
         path: '/sm/portal',
@@ -52,6 +54,7 @@ export const menuGroups = [
     title: 'Code Q&A',
     icon: 'CodeXml',
     direct: true,
+    hiddenFromSidebar: true,
     children: [
       {
         path: '/tools/code-qa',
